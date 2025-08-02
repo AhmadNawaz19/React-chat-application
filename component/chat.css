@@ -1,0 +1,107 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    color: white;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+    background-color: black;
+}
+.chatMain{
+    height: 100%;
+    width: 100%;
+    display: flex;
+}
+.userProfiles{
+    height: 640px;
+    width: 20%;
+    background-color:rgba(95, 92, 92, 0.267);
+}
+.userChat{
+    height: 640px;
+    width: 80%;
+    background-color: rgb(73, 66, 51);
+    overflow-x: hidden;
+}
+.userAccount{
+    height: 80px;
+    background-color: rgb(95, 82, 82);
+    display: flex;
+    align-items: center;
+}
+.profile{
+    height: 70px;
+    width: 250px;
+    border-radius: 50%;
+    /* background-color: blue; */
+    margin-left: 10px;
+    display: flex;
+    margin-top: 10px;
+}
+h4{
+    margin-top: 20px;
+}
+h2{
+    margin-top: 20px;
+}
+#file{
+    display: none;
+}
+.profileImg{
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+    border: 1px solid white;
+}
+.userName{
+    margin-left: 5px;
+}
+.left{
+    height: auto;
+    width: 20%;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.199);
+    margin: 20px 10px;
+    font-size: 1.5vw;
+    border-radius: 10px;
+}
+.right{
+    height: auto;
+    width: 20%;
+    text-align: center;
+    background-color: rgb(36, 32, 27);
+    color: white;
+    margin: 20px 10px;
+    justify-self: end;
+    font-size: 1.5vw;
+    border-radius: 10px;
+    border-bottom-right-radius: 0%;
+    box-shadow: 10px 5px 20px white;
+}
+.sendMsg{
+    height: 60px;
+    background-color: rgb(47, 252, 149);
+    margin-top: 46%;
+    display: flex;
+}
+.sendPic{
+    height: 30px;
+    width: 30px;
+    border-radius: 50%;
+    margin-right: 60px;
+    border: 1px solid white;
+}
+
+input{
+    height: 100%;
+    width: 80%;
+    text-align: center;
+    font-size: 1.5vw;
+    color: black;
+}
+.send{
+    height: 63px;
+    width: 20%;
+    color: black;
+}

@@ -1,0 +1,52 @@
+const domain = 'dev-wj4s4d06ufmhjoyc.us.auth0.com'
+
+let client = JwksClient({
+  jwksUri : `https://${domain}/.well-known/jwks.json`
+});
+
+function getAuth0Key(header, callback) {
+  client.getSigningKey(header.kid, function(err, key) {
+    if(err) {
+      return callback(err);
+    }else{
+      let sigingkey = key.getPublicKey();
+      callback(null, sigingkey);
+    }
+  })
+}
+
+const verifyToken = (req, res, next) => {
+  let token = req.cookies.token || (req.headers.authorization?.split(' ')[1]);
+  if(!token){
+    return res.status(400).send("token missing.....");
+  }
+
+  let decoded = jwt.decode(token, {complete:true});
+  console.log(decoded)
+  if(!decoded){
+    return res.status(401).send("invalid formate..")
+  }
+
+  let issuer = decoded.payload.iss;
+  if(issuer && issuer.includes('auth0.com')){
+    jwt.verify(token, getAuth0Key, {
+      issuer : `https://${domain}/`,
+      algorithms : ['RS256'],
+      audience : 'https://ahmadapi.com',
+    }, function(err, decode) {
+      if(err) return res.status(404).send("invalid token");
+      req.user = decode;
+      res.cookie("token", token);
+      next();
+    })
+  }else{
+    jwt.verify(token, 'secretKey',{
+      algorithms: ['HS256'],
+      issuer: 'your-app-name'
+    },function(err, decode)  {
+      if(err) return res.status(404).send("invalid token");
+      req.user = decode;
+      next();
+    })
+  }
+}
